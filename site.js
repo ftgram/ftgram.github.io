@@ -1,10 +1,9 @@
 'use strict';
 const byId = id => document.getElementById(id);
 const root = document.documentElement;
-const system = matchMedia('(prefers-color-scheme: dark)');
-let theme;
-try { theme = localStorage.getItem('theme'); } catch {}
-root.dataset.theme = theme || (system.matches ? 'dark' : 'light');
+try {
+  if (localStorage.getItem('theme') === 'light') root.dataset.theme = 'light';
+} catch {}
 byId('theme').onclick = () => {
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
   try { localStorage.setItem('theme', root.dataset.theme); } catch {}
